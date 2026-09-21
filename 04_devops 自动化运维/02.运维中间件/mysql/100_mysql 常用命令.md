@@ -81,3 +81,11 @@ ORDER BY (data_length + index_length) DESC;
  ALTER TABLE 表名 DROP PARTITION 分区名;
 ```
 
+6、批量rename 所有表的名字
+
+```sql
+SELECT CONCAT('ALTER TABLE ', TABLE_NAME, ' RENAME TO ', TABLE_NAME,'_20260921;' ) AS drop_statement
+FROM INFORMATION_SCHEMA.TABLES
+WHERE TABLE_SCHEMA = '<数据库名>';
+```
+

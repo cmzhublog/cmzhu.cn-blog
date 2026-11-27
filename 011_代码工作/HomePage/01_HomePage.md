@@ -2,9 +2,9 @@
 
 ### 背景
 
-- 当前博客网站没有一个合适的主页， 通过此方法为博客网站添加一个主页
-- 主页来自： [https://github.com/Tomotoes/HomePage](https://github.com/Tomotoes/HomePage)
-- 通过开源项目将项目打包到镜像中
+* 当前博客网站没有一个合适的主页， 通过此方法为博客网站添加一个主页
+* 主页来自： [https://github.com/Tomotoes/HomePage](https://github.com/Tomotoes/HomePage)
+* 通过开源项目将项目打包到镜像中
 
 ### 部署方案
 
@@ -77,7 +77,6 @@ COPY --from=base /HomePage/dist  /usr/share/nginx/html
                 }
         }
 }
-
 ```
 
 3、 将项目打包成镜像

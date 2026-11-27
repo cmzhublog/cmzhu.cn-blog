@@ -1,25 +1,15 @@
----
-title: borg 备份
-description: 
-published: true
-date: 2023-04-16T03:32:44.255Z
-tags: linux
-editor: markdown
-dateCreated: 2023-04-16T03:32:44.255Z
----
+***
 
 # borg 文件备份
 
 在 Linux 中，有多种备份工具提供系统级备份和用户数据备份功能
 
-
-
 ## 背景
 
 当我在工作中处理大量数据时，首先想到的显而易见的问题是：
 
-- 如果我丢失了数据怎么办？
-- 我的数据的安全性如何？
+* 如果我丢失了数据怎么办？
+* 我的数据的安全性如何？
 
 相同的场景将应用于个人机器，您应该始终根据数据的重要性备份您的数据，并保护您的数据免受非法访问。
 
@@ -27,28 +17,22 @@ dateCreated: 2023-04-16T03:32:44.255Z
 
 最受推荐和广泛使用的开源备份应用程序之一是“**Borg**”。
 
-
-
 ## 什么是`Borg`
 
 **BorgBackup**，简称borg，是一种备份工具，旨在提供一种使用重复数据删除技术备份数据的有效方法
 
 下面列出了Borg的一些独特功能
 
-- **重复数据删除**- 重复数据删除技术仅存储数据的增量副本，非常适合进行日常备份
-
-- **跨平台**- Borg 可以在 Linux、Mac OS X 和 FreeBSD 中安装和使用
-
-- **安全**- 支持使用AES加密（256 位）的数据加密，以验证使用HMAC-SHA256的真实性
-
-- **压缩**- 可以使用以下压缩方法压缩数据：
-
-- - LZ4 -> 超快，低压缩
-  - ZSTD -> 高速低压缩到低速高压缩
-  - ZLIB -> 中等速度，中等压缩
-  - LZMA -> 低速，高压缩
-
-- **远程备份**- 数据可以通过 SSH 协议备份到远程机器
+* **重复数据删除**\- 重复数据删除技术仅存储数据的增量副本，非常适合进行日常备份
+* **跨平台**\- Borg 可以在 Linux、Mac OS X 和 FreeBSD 中安装和使用
+* **安全**\- 支持使用AES加密（256 位）的数据加密，以验证使用HMAC\-SHA256的真实性
+* **压缩**\- 可以使用以下压缩方法压缩数据：
+* 
+    * LZ4 -> 超快，低压缩
+    * ZSTD -> 高速低压缩到低速高压缩
+    * ZLIB -> 中等速度，中等压缩
+    * LZMA -> 低速，高压缩
+* **远程备份**\- 数据可以通过 SSH 协议备份到远程机器
 
 ## `linux` 安装 `Borg`
 
@@ -60,20 +44,16 @@ Borg 在大多数 Linux 发行版的默认存储库中可用，因此，它可�
 dnf install borgbackup -y
 ```
 
-
-
 ## 使用 `Borg` 进行第一次备份
 
 在进行第一次备份之前，您必须了解两个重要术语
 
-- **档案**- 您的数据的备份副本（快照）将被称为档案
-- **存储库**- 本地或远程文件系统中存储档案的目录
+* **档案**\- 您的数据的备份副本（快照）将被称为档案
+* **存储库**\- 本地或远程文件系统中存储档案的目录
 
 首先初始化存储档案的存储库（目录）
 
 我在名为`source`的目录中有一个文件列表并创建了一个名为`backup`的新目录，它将作为我存储档案的存储库
-
-
 
 ## 初始化仓库
 
@@ -89,21 +69,15 @@ borg init --encryption=none /home/karthick/borg/backup
 borg init --encryption=repokey  /home/karthick/borg/backup
 ```
 
-
-
 使用`keyfile` 加密
 
 ```bash
 borg init --encryption=keyfile  /home/karthick/borg/backup
 ```
 
-
-
 初始化存储库时，您可以选择加密类型，当您使用加密类型为`None` 时，不会应用任何加密，当您使用`repokey`和`keyfile`作为加密类型时，它使用`AES-CTR-256`进行加密。
 
 选择任何一种加密类型并运行该`init`命令，就我而言，出于演示目的，我选择加密类型为无
-
-
 
 ## 使用`borg` 备份文件
 
@@ -152,20 +126,16 @@ U /home/cmzhu/kube-state-metrics/templates/verticalpodautoscaler.yaml
 d /home/cmzhu/kube-state-metrics/templates
 d /home/cmzhu/kube-state-metrics
 [root@cmzhu cmzhu]# 
-
 ```
-
-
 
 ### 创建压缩备份
 
-默认情况下，`borg` 使用**`lz4`压缩算法**，`lz4`压缩算法速度非常快，压缩比低，如果您想使用不同的压缩算法，您可以使用该`--compression`标志并将类型与压缩级别一起传递
+默认情况下，`borg` 使用\*\*`lz4`压缩算法\*\*，`lz4`压缩算法速度非常快，压缩比低，如果您想使用不同的压缩算法，您可以使用该`--compression`标志并将类型与压缩级别一起传递
 
 例如，如果我想使用zstd算法，那么我的命令将如下所示
 
 ```bash
 borg create --compression zstd,1 /home/cmzhu/backup/::20230416002 /home/cmzhu/kube-state-metrics
-
 ```
 
 您可以从 Borg 官方文档中查看不同的压缩算法及其级别
@@ -186,16 +156,12 @@ borg create --compression zstd,1 /home/cmzhu/backup/::20230416002 /home/cmzhu/ku
 20230416001                          Sun, 2023-04-16 11:05:35 [752b594a8a4819bd98855742fb452825da97e386b230f533aa70be90e0fceb68]
 20230416002                          Sun, 2023-04-16 11:08:15 [7e5a6c06ab89682cf2bb2355d3f73c28fa488c056f9d6a81556c30faf172121d]
 20230416003                          Sun, 2023-04-16 11:21:16 [d438e2e37dc98652082881b40b2cd1a1a843aa714d07d4cc8ccd648c827de94d]
-
 ```
-
-
 
 您还可以使用该`--json`标志，它将以`json`格式提供有关存储库和档案列表的更多信息
 
 ```bash
  borg list --json /home/cmzhu/backup
-
 ```
 
 ```bash
@@ -244,10 +210,7 @@ borg create --compression zstd,1 /home/cmzhu/backup/::20230416002 /home/cmzhu/ku
         "location": "/home/cmzhu/backup"
     }
 }
-
 ```
-
-
 
 ### 列出存档中的文件
 
@@ -361,7 +324,6 @@ borg rename /home/cmzhu/backup/::20230416 20230416000
 borg extract -v --list backup/::20230416000
 
 
-
 ```
 
 您还可以使用`--dry-run`标志，它只会显示将要提取的内容而不是提取它
@@ -397,6 +359,3 @@ home/cmzhu/kube-state-metrics/templates/stsdiscovery-role.yaml
 home/cmzhu/kube-state-metrics/templates/stsdiscovery-rolebinding.yaml
 home/cmzhu/kube-state-metrics/templates/verticalpodautoscaler.yaml
 ```
-
-
-

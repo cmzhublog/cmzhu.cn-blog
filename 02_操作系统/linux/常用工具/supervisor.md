@@ -79,7 +79,6 @@ redirect_stderr=true
 stdout_logfile_backups=7
 stdout_logfile=/opt/clc-push/clc-push.log
 EOF
-
 ```
 
 8、完整安装脚本如下

@@ -16,7 +16,6 @@ rtt min/avg/max/mdev = 1.042/1.042/1.042/0.000 ms
 real    0m9.521s
 user    0m0.002s
 sys     0m0.001s
-
 ```
 
 ### 原因分析
@@ -38,3 +37,4 @@ $ ping -n gitlab.cmzhu.cn
 #### 方案2
 
 在域控配置反向查找区域，用于指定192 网段进行反向查找， 然后dns 可以自行去建立ptr 记录
+

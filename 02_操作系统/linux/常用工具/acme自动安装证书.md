@@ -11,6 +11,21 @@ $ curl https://get.acme.sh | sh
 $ /root/.acme.sh/acme.sh --set-default-ca --server letsencrypt
 ```
 
+如果访问不了github,请使用gitee方式安装
+
+```
+git clone https://gitee.com/neilpang/acme.sh.git
+cd acme.sh
+./acme.sh --install -m zhucongming@ebopark.com
+
+# 3) 新版默认 CA 是 ZeroSSL，切到 Let's Encrypt
+~/.acme.sh/acme.sh --set-default-ca --server letsencrypt
+
+# 4) 让环境生效
+source ~/.bashrc
+acme.sh --version
+```
+
 2、使用默认--issue 方式生成单域名证书
 
 ```bash
@@ -23,8 +38,6 @@ $ /root/.acme.sh/acme.sh --install-cert -d cdn.cmzhu.cn -d www.cdn.cmzhu.cn \
 	--fullchain-file /etc/nginx/ssl/cdn.cmzhu.cn/cdn.cmzhu.cn.crt
 $ /root/.acme.sh/acme.sh list
 ```
-
-
 
 3、使用 DNS 认证方式 生成范解析域名证书并安装
 
@@ -41,4 +54,5 @@ $ /root/.acme.sh/acme.sh --renew -d *.cmzhu.cn  \
     --key-file /etc/nginx/ssl/acme.cmzhu.cn/acme.cmzhu.cn.key \
     --fullchain-file /etc/nginx/ssl/acme.cmzhu.cn/acme.cmzhu.cn.pem
 ```
+
 
